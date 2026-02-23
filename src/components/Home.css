@@ -1,0 +1,233 @@
+/* Home.css - Featured Section & Shop Page */
+
+/* Shop Page View */
+.shop-page {
+    padding-top: 80px;
+    /* offset for fixed header */
+}
+
+.shop-topbar {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 24px;
+    background: transparent;
+    color: #1a1a1a;
+    border: 1px solid #ddd;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 30px;
+    margin-bottom: 1.5rem;
+}
+
+.back-home-btn:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+}
+
+.shop-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+}
+
+.shop-subtitle {
+    color: #888;
+    font-size: 1rem;
+}
+
+
+.featured-section {
+    padding: 5rem 2rem;
+    background: #fff;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.featured-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.featured-label {
+    display: inline-block;
+    color: #d4af37;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.featured-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #1a1a1a;
+    margin-bottom: 0.8rem;
+}
+
+.featured-subtitle {
+    color: #888;
+    font-size: 1.05rem;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.featured-card {
+    background: #fafafa;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.featured-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    border-color: transparent;
+}
+
+.featured-image-wrap {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+}
+
+.featured-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.featured-card:hover .featured-img {
+    transform: scale(1.06);
+}
+
+.featured-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.featured-card:hover .featured-overlay {
+    opacity: 1;
+}
+
+.featured-quick-add {
+    padding: 12px 28px;
+    background: #fff;
+    color: #0a0a0a;
+    border: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.featured-quick-add:hover {
+    background: #d4af37;
+    color: #fff;
+}
+
+.featured-info {
+    padding: 1.5rem;
+}
+
+.featured-name {
+    margin-bottom: 0.6rem;
+}
+
+.featured-name a {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.featured-name a:hover {
+    color: #d4af37;
+}
+
+.featured-desc {
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.featured-price {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #d4af37;
+}
+
+.featured-cta-wrap {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.featured-cta {
+    display: inline-block;
+    padding: 14px 36px;
+    background: transparent;
+    color: #0a0a0a;
+    border: 2px solid #0a0a0a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.featured-cta:hover {
+    background: #0a0a0a;
+    color: #fff;
+}
+
+@media (max-width: 968px) {
+    .featured-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .featured-title {
+        font-size: 2rem;
+    }
+
+    .featured-image-wrap {
+        height: 250px;
+    }
+}

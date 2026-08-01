@@ -1,94 +1,54 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import * as api from '../api';
+import { useAuth } from './AuthContext';
 
 const CartContext = createContext();
 
-export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const localCart = localStorage.getItem('cartItems');
-      return localCart ? JSON.parse(localCart) : [];
-    } catch (error) {
-      console.error("Failed to parse cart from localStorage", error);
-      return [];
-    }
-  });
-
-  const [isCartOpen, setIsCartOpen] = useState(false);
+export function CartProvider({ children }) {
+  const { user } = useAuth();
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem('cartItems', JSON.stringify(cartItems));
-  }, [cartItems]);
-
-  const toggleCart = () => setIsCartOpen(!isCartOpen);
-  const openCart = () => setIsCartOpen(true);
-  const closeCart = () => setIsCartOpen(false);
-
-  const addToCart = (product) => {
-    setCartItems((prevItems) => {
-      const existingItem = prevItems.find((item) => item.id === product.id);
-
-      if (existingItem) {
-        return prevItems.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      } else {
-        return [...prevItems, { ...product, quantity: 1 }];
-      }
-    });
-    setIsCartOpen(true); // Open cart when item is added
-  };
-
-  const removeFromCart = (productId) => {
-    setCartItems((prevItems) =>
-      prevItems.filter((item) => item.id !== productId)
-    );
-  };
-
-  const updateQuantity = (productId, newQuantity) => {
-    if (newQuantity <= 0) {
-      removeFromCart(productId);
-      return;
+    if (user) {
+      setLoading(true);
+      api.getCart().then(setItems).catch(console.error).finally(() => setLoading(false));
+    } else {
+      setItems([]);
     }
-    setCartItems((prevItems) =>
-      prevItems.map((item) =>
-        item.id === productId ? { ...item, quantity: newQuantity } : item
-      )
-    );
-  };
+  }, [user]);
 
-  const getCartTotal = () => {
-    return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
-  };
+  async function addToCart(productId, quantity = 1) {
+    if (!user) return;
+    const updated = await api.addToCart(productId, quantity);
+    setItems(updated);
+  }
 
-  const getCartItemCount = () => {
-    return cartItems.reduce((count, item) => count + item.quantity, 0);
-  };
+  async function updateItem(productId, quantity) {
+    const updated = await api.updateCartItem(productId, quantity);
+    setItems(updated);
+  }
 
-  const clearCart = () => {
-    setCartItems([]);
-  };
+  async function removeItem(productId) {
+    const updated = await api.removeFromCart(productId);
+    setItems(updated);
+  }
+
+  async function clearCart() {
+    const updated = await api.clearCart();
+    setItems(updated);
+  }
+
+  const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
+  const subtotal = items.reduce((sum, i) => sum + (i.product?.price || 0) * i.quantity, 0);
 
   return (
-    <CartContext.Provider
-      value={{
-        cartItems,
-        addToCart,
-        removeFromCart,
-        updateQuantity,
-        getCartTotal,
-        getCartItemCount,
-        clearCart,
-        isCartOpen,
-        toggleCart,
-        openCart,
-        closeCart,
-      }}
-    >
+    <CartContext.Provider value={{ items, loading, addToCart, updateItem, removeItem, clearCart, totalItems, subtotal }}>
       {children}
     </CartContext.Provider>
   );
-};
+}
 
-export const useCart = () => {
+export function useCart() {
   return useContext(CartContext);
-};
+}

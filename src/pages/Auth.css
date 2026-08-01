@@ -1,0 +1,112 @@
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 120px);
+}
+
+.auth-image {
+  background: linear-gradient(135deg, var(--dark) 0%, #2d2d44 100%);
+  position: relative;
+  overflow: hidden;
+}
+.auth-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://via.placeholder.com/800x1000/1a1a2e/c9a84c?text=✦') center/cover;
+  opacity: .1;
+}
+.auth-image__overlay {
+  position: absolute;
+  bottom: 3rem;
+  left: 3rem;
+  right: 3rem;
+}
+.auth-image__overlay h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--white);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.auth-form-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  background: var(--white);
+}
+
+.auth-form-inner {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-logo {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 2rem;
+}
+.auth-logo span { color: var(--gold); margin-right: .3rem; }
+
+.auth-form-inner h1 { font-size: 2rem; margin-bottom: .4rem; }
+.auth-subtitle { color: var(--gray); font-size: .9rem; margin-bottom: 2rem; }
+
+.auth-forgot {
+  display: flex;
+  justify-content: flex-end;
+  font-size: .8rem;
+  margin: -.5rem 0 1.5rem;
+}
+.auth-forgot a { color: var(--gold); }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  color: var(--gray);
+  font-size: .8rem;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gray-light);
+}
+
+.auth-social { display: flex; gap: .75rem; }
+.auth-social-btn {
+  flex: 1;
+  padding: .6rem;
+  border: 1.5px solid var(--gray-light);
+  border-radius: var(--radius);
+  font-size: .8rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-sans);
+}
+.auth-social-btn:hover { border-color: var(--gold); background: rgba(201,168,76,.06); }
+
+.auth-switch { text-align: center; font-size: .875rem; color: var(--gray); margin-top: 1.5rem; }
+.auth-switch a { color: var(--gold); font-weight: 600; }
+
+.auth-checkbox {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.auth-checkbox input { accent-color: var(--gold); }
+.auth-checkbox a { color: var(--gold); }
+
+@media (max-width: 768px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-image { display: none; }
+}

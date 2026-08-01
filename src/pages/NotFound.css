@@ -1,0 +1,29 @@
+.not-found {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  min-height: 70vh;
+  padding: 4rem 1.5rem;
+}
+
+.not-found__text h1 {
+  font-size: 8rem;
+  font-family: var(--font-serif);
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+.not-found__text h2 { font-size: 2rem; margin-bottom: 1rem; }
+.not-found__text p { color: var(--gray); margin-bottom: 2.5rem; }
+
+.not-found__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.not-found__image { text-align: center; }
+.not-found__rings { font-size: 8rem; line-height: 1; }
+
+@media (max-width: 768px) {
+  .not-found { grid-template-columns: 1fr; text-align: center; }
+  .not-found__actions { justify-content: center; }
+  .not-found__text h1 { font-size: 5rem; }
+}

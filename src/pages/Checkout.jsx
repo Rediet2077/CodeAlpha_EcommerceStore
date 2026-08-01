@@ -1,3 +1,4 @@
+import { imgUrl } from '../utils/imageUrl';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
@@ -142,7 +143,7 @@ export default function Checkout() {
               return (
                 <div key={item.productId} className="checkout-item">
                   <img
-                    src={`http://localhost:5000${p.image}`}
+                    src={imgUrl(p.image)}
                     alt={p.name}
                     onError={e => { e.target.src = `https://via.placeholder.com/60x60/f0ebe0/c9a84c?text=J`; }}
                   />

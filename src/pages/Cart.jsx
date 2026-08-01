@@ -1,3 +1,4 @@
+import { imgUrl } from '../utils/imageUrl';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
@@ -63,7 +64,7 @@ export default function Cart() {
               {items.map(item => {
                 const p = item.product;
                 if (!p) return null;
-                const imgSrc = `http://localhost:5000${p.image}`;
+                const imgSrc = imgUrl(p.image);
                 return (
                   <tr key={item.productId}>
                     <td className="cart-product">

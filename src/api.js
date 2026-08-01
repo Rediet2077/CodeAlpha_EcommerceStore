@@ -1,4 +1,8 @@
-const BASE = 'http://localhost:5000/api';
+// In production (Docker) nginx proxies /api/* and /photos/* to the backend.
+// In development the React dev server proxies to localhost:5000.
+const BASE = process.env.NODE_ENV === 'production'
+  ? '/api'
+  : 'http://localhost:5000/api';
 
 function getToken() {
   return localStorage.getItem('luxora_token');

@@ -1,3 +1,4 @@
+import { imgUrl } from '../utils/imageUrl';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useWishlist } from '../contexts/WishlistContext';
@@ -39,7 +40,7 @@ export default function Wishlist() {
         ) : (
           <div className="wishlist-grid">
             {items.map(product => {
-              const imgSrc = `http://localhost:5000${product.image}`;
+              const imgSrc = imgUrl(product.image);
               return (
                 <div key={product.id} className="wishlist-item">
                   <div className="wishlist-item__img">

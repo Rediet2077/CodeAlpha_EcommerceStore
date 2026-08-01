@@ -1,3 +1,4 @@
+import { imgUrl } from '../utils/imageUrl';
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
@@ -39,7 +40,7 @@ export default function ProductDetail() {
   if (!product) return null;
 
   const wishlisted = isWishlisted(product.id);
-  const imgSrc = `http://localhost:5000${product.image}`;
+  const imgSrc = imgUrl(product.image);
 
   function handleAddToCart() {
     if (!user) { navigate('/login'); return; }

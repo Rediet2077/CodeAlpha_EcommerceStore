@@ -1,3 +1,4 @@
+import { imgUrl } from '../utils/imageUrl';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
@@ -24,7 +25,7 @@ export default function ProductCard({ product }) {
   }
 
   const imgSrc = product.image.startsWith('/photos/')
-    ? `http://localhost:5000${product.image}`
+    ? imgUrl(product.image)
     : product.image;
 
   return (

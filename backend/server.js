@@ -11,21 +11,27 @@ const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'mercy_secret_key_2024';
 
 // ─── Middleware ───────────────────────────────────────────────────────────────
-app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production'
+    ? true  // allow all origins in Docker (nginx proxies)
+    : 'http://localhost:3000',
+  credentials: true
+}));
 app.use(express.json());
 
-// Serve product photos from the chat export
-app.use(
-  '/photos',
-  express.static(
-    path.join(__dirname, '../public/ChatExport_2026-07-23/ChatExport_2026-07-23/photos')
-  )
-);
+// Serve product photos — works both locally and in Docker volume mount
+const photosPath = process.env.NODE_ENV === 'production'
+  ? '/app/photos/ChatExport_2026-07-23/ChatExport_2026-07-23/photos'
+  : path.join(__dirname, '../public/ChatExport_2026-07-23/ChatExport_2026-07-23/photos');
+
+app.use('/photos', express.static(photosPath));
 
 // ─── In-memory DB ─────────────────────────────────────────────────────────────
-const productsRaw = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '../src/data/products.json'), 'utf8')
-);
+const dataPath = process.env.NODE_ENV === 'production'
+  ? '/app/data/products.json'
+  : path.join(__dirname, '../src/data/products.json');
+
+const productsRaw = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
 // normalise image paths so the frontend can request /photos/<filename>
 const products = productsRaw.map(p => ({

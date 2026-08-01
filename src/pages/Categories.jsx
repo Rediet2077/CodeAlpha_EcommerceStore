@@ -1,3 +1,4 @@
+import { imgUrl } from '../utils/imageUrl';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as api from '../api';
@@ -33,7 +34,7 @@ export default function Categories() {
                 <div className="category-card__img">
                   {cat.image ? (
                     <img
-                      src={`http://localhost:5000${cat.image}`}
+                      src={imgUrl(cat.image)}
                       alt={cat.name}
                       onError={e => { e.target.style.display = 'none'; }}
                     />

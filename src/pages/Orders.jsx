@@ -1,3 +1,4 @@
+import { imgUrl } from '../utils/imageUrl';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -89,7 +90,7 @@ export default function Orders() {
                         const p = item.product;
                         return (
                           <div key={i} className="order-item">
-                            {p && <img src={`http://localhost:5000${p.image}`} alt={p?.name} onError={e => { e.target.src = 'https://via.placeholder.com/50x50/f0ebe0/c9a84c?text=J'; }} />}
+                            {p && <img src={imgUrl(p.image)} alt={p?.name} onError={e => { e.target.src = 'https://via.placeholder.com/50x50/f0ebe0/c9a84c?text=J'; }} />}
                             <div>
                               <p>{p?.name || 'Item'}</p>
                               <span>Qty: {item.quantity} × {p?.price?.toLocaleString()} Birr</span>

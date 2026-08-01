@@ -1,7 +1,7 @@
-// In production (Docker) nginx proxies /api/* and /photos/* to the backend.
-// In development the React dev server proxies to localhost:5000.
-const BASE = process.env.NODE_ENV === 'production'
-  ? '/api'
+// In production, set REACT_APP_API_URL to your deployed backend URL (e.g. Render)
+// In development it hits localhost:5000
+const BASE = process.env.REACT_APP_API_URL
+  ? `${process.env.REACT_APP_API_URL}/api`
   : 'http://localhost:5000/api';
 
 function getToken() {

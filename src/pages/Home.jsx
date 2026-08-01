@@ -21,7 +21,7 @@ const CATS = [
   { id: 'sets',      name: 'Sets',      photo: 'photo_13@06-12-2023_15-37-20.jpg' },
 ];
 
-const BASE = 'http://localhost:5000/photos/';
+const BASE = (process.env.REACT_APP_API_URL || 'http://localhost:5000') + '/photos/';
 
 export default function Home() {
   const [featured, setFeatured]   = useState([]);

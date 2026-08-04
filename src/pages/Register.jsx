@@ -7,34 +7,37 @@ export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' });
+  const [form, setForm]     = useState({ name: '', email: '', password: '', confirm: '' });
   const [agreed, setAgreed] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError]   = useState('');
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
     if (form.password !== form.confirm) { setError('Passwords do not match'); return; }
     if (!agreed) { setError('Please agree to the Terms & Conditions'); return; }
+    if (form.password.length < 6)       { setError('Password must be at least 6 characters'); return; }
     setLoading(true);
     setError('');
     try {
       await register(form.name, form.email, form.password);
       navigate('/');
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);
     }
+  }
+
+  function set(field) {
+    return e => setForm(f => ({ ...f, [field]: e.target.value }));
   }
 
   return (
     <div className="auth-page">
       <div className="auth-form-wrap">
         <div className="auth-form-inner">
-          <div className="auth-logo">
-            <span>✦</span> Mercy
-          </div>
+          <div className="auth-logo">Mercy</div>
           <h1>Create Account</h1>
           <p className="auth-subtitle">Join the Mercy family today</p>
 
@@ -43,65 +46,33 @@ export default function Register() {
           <form onSubmit={handleSubmit}>
             <div className="form-group">
               <label>Full Name</label>
-              <input
-                type="text"
-                placeholder="Your name"
-                value={form.name}
-                onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                required
-              />
+              <input type="text" placeholder="Your full name" value={form.name} onChange={set('name')} required />
             </div>
             <div className="form-group">
               <label>Email Address</label>
-              <input
-                type="email"
-                placeholder="john@example.com"
-                value={form.email}
-                onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                required
-              />
+              <input type="email" placeholder="your@email.com" value={form.email} onChange={set('email')} required />
             </div>
             <div className="form-group">
               <label>Password</label>
-              <input
-                type="password"
-                placeholder="At least 6 characters"
-                value={form.password}
-                onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-                required
-                minLength={6}
-              />
+              <input type="password" placeholder="At least 6 characters" value={form.password} onChange={set('password')} required minLength={6} />
             </div>
             <div className="form-group">
               <label>Confirm Password</label>
-              <input
-                type="password"
-                placeholder="••••••••"
-                value={form.confirm}
-                onChange={e => setForm(f => ({ ...f, confirm: e.target.value }))}
-                required
-              />
+              <input type="password" placeholder="Repeat your password" value={form.confirm} onChange={set('confirm')} required />
             </div>
 
             <label className="auth-checkbox">
               <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} />
-              <span>I agree to the <Link to="/faq">Terms & Conditions</Link></span>
+              <span>I agree to the <Link to="/faq">Terms &amp; Conditions</Link></span>
             </label>
 
-            <button type="submit" className="btn btn-primary btn-full" disabled={loading} style={{ marginTop: '1rem' }}>
-              {loading ? 'Creating account…' : 'Register'}
+            <button type="submit" className="btn btn-primary btn-full" style={{ marginTop: '1.25rem' }} disabled={loading}>
+              {loading ? 'Creating account...' : 'Register'}
             </button>
           </form>
 
-          <div className="auth-divider"><span>Or continue with</span></div>
-          <div className="auth-social">
-            <button className="auth-social-btn">G Google</button>
-            <button className="auth-social-btn">f Facebook</button>
-            <button className="auth-social-btn">🍎 Apple</button>
-          </div>
-
           <p className="auth-switch">
-            Already have an account? <Link to="/login">Login</Link>
+            Already have an account? <Link to="/login">Sign In</Link>
           </p>
         </div>
       </div>

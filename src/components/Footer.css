@@ -1,114 +1,76 @@
 .footer {
   background: var(--dark);
-  color: #ccc;
-  margin-top: auto;
+  color: rgba(255,255,255,.65);
 }
-
 .footer__top {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 2fr;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
   gap: 3rem;
-  padding: 4rem 1.5rem 3rem;
+  padding: 4.5rem 1.5rem 3.5rem;
 }
-
-.footer__logo {
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-  margin-bottom: 1rem;
-}
-.footer__logo .logo-icon { color: var(--gold); font-size: 1.2rem; }
 .footer__logo .logo-text {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.7rem;
+  font-weight: 600;
   color: var(--white);
+  letter-spacing: .04em;
 }
-
-.footer__brand p { font-size: .875rem; line-height: 1.7; color: #aaa; margin-bottom: 1.5rem; }
-
-.footer__socials { display: flex; gap: .75rem; }
+.footer__brand p {
+  font-size: .85rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,.5);
+  margin: 1rem 0 1.5rem;
+  max-width: 280px;
+}
+.footer__socials { display: flex; gap: .6rem; }
 .footer__socials a {
-  width: 36px;
-  height: 36px;
+  width: 36px; height: 36px;
   border-radius: 50%;
   background: rgba(255,255,255,.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  transition: background var(--transition);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.65);
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,.1);
 }
-.footer__socials a:hover { background: var(--gold); }
-
+.footer__socials a:hover { background: var(--gold); color: var(--white); border-color: var(--gold); transform: translateY(-2px); }
 .footer__col h4 {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: var(--white);
   margin-bottom: 1.25rem;
-  position: relative;
-  padding-bottom: .5rem;
+  letter-spacing: .04em;
+  font-weight: 500;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid rgba(201,168,76,.25);
+  display: inline-block;
 }
-.footer__col h4::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 30px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.footer__col ul li { margin-bottom: .6rem; }
-.footer__col ul a { font-size: .875rem; color: #aaa; transition: color var(--transition); }
-.footer__col ul a:hover { color: var(--gold); }
-
-/* Newsletter */
-.footer__newsletter p { font-size: .875rem; color: #aaa; margin-bottom: 1rem; }
-.footer__newsletter form { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-.footer__newsletter input {
-  flex: 1;
-  min-width: 0;
-  padding: .6rem 1rem;
-  border-radius: var(--radius);
-  border: 1.5px solid rgba(255,255,255,.15);
-  background: rgba(255,255,255,.06);
-  color: var(--white);
-  font-size: .875rem;
-  font-family: var(--font-sans);
-  outline: none;
-}
-.footer__newsletter input:focus { border-color: var(--gold); }
-.footer__newsletter input::placeholder { color: #666; }
-
-.footer__trust { display: flex; flex-direction: column; gap: .4rem; }
-.footer__trust span { font-size: .8rem; color: #aaa; }
-
-/* Bottom */
+.footer__col ul li { margin-bottom: .55rem; }
+.footer__col ul a { font-size: .845rem; color: rgba(255,255,255,.5); transition: all var(--transition); }
+.footer__col ul a:hover { color: var(--gold); padding-left: 4px; }
+.footer__contact-list li { font-size: .845rem; color: rgba(255,255,255,.5); margin-bottom: .55rem; }
 .footer__bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.25rem 1.5rem;
-  border-top: 1px solid rgba(255,255,255,.08);
-  font-size: .8rem;
-  color: #666;
+  padding: 1.35rem 1.5rem;
+  border-top: 1px solid rgba(255,255,255,.07);
+  font-size: .78rem;
+  color: rgba(255,255,255,.35);
   flex-wrap: wrap;
-  gap: .5rem;
+  gap: .75rem;
 }
-
-.footer__payments { display: flex; gap: .75rem; }
+.footer__payments { display: flex; gap: .6rem; flex-wrap: wrap; }
 .footer__payments span {
-  background: rgba(255,255,255,.08);
-  padding: .2rem .6rem;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  padding: .22rem .75rem;
   border-radius: 4px;
-  font-size: .75rem;
-  color: #aaa;
+  font-size: .72rem;
+  color: rgba(255,255,255,.5);
 }
-
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .footer__top { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 600px) {
-  .footer__top { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+  .footer__top { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem 2rem; }
 }

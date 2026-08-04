@@ -10,27 +10,23 @@ import * as api from '../api';
 import './ProductDetail.css';
 
 export default function ProductDetail() {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const { user } = useAuth();
-  const { addToCart } = useCart();
+  const { id }       = useParams();
+  const navigate     = useNavigate();
+  const { user }     = useAuth();
+  const { addToCart }= useCart();
   const { addToWishlist, removeFromWishlist, isWishlisted } = useWishlist();
 
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [qty, setQty] = useState(1);
+  const [qty, setQty]         = useState(1);
   const [activeTab, setActiveTab] = useState('description');
-  const [added, setAdded] = useState(false);
+  const [added, setAdded]     = useState(false);
 
   useEffect(() => {
     setLoading(true);
     api.getProduct(id)
-      .then(data => {
-        setProduct(data);
-        setRelated(data.related || []);
-      })
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      .then(data => { setProduct(data); setRelated(data.related || []); })
       .catch(() => navigate('/404'))
       .finally(() => setLoading(false));
     window.scrollTo(0, 0);
@@ -40,7 +36,6 @@ export default function ProductDetail() {
   if (!product) return null;
 
   const wishlisted = isWishlisted(product.id);
-  const imgSrc = imgUrl(product.image);
 
   function handleAddToCart() {
     if (!user) { navigate('/login'); return; }
@@ -57,7 +52,6 @@ export default function ProductDetail() {
   return (
     <div className="product-detail">
       <div className="container">
-        {/* Breadcrumb */}
         <div className="breadcrumb">
           <Link to="/">Home</Link><span>/</span>
           <Link to="/shop">Shop</Link><span>/</span>
@@ -65,12 +59,11 @@ export default function ProductDetail() {
           <span>{product.name}</span>
         </div>
 
-        {/* Main section */}
         <div className="pd-main">
           {/* Image */}
           <div className="pd-image">
             <img
-              src={imgSrc}
+              src={imgUrl(product.image)}
               alt={product.name}
               onError={e => { e.target.src = `https://via.placeholder.com/600x600/f0ebe0/c9a84c?text=${encodeURIComponent(product.name)}`; }}
             />
@@ -104,20 +97,16 @@ export default function ProductDetail() {
             <div className="pd-meta">
               <div><strong>Material:</strong> Stainless Steel</div>
               <div><strong>Weight:</strong> 8–12g</div>
-              <div><strong>Availability:</strong> <span className="in-stock">✓ In Stock</span></div>
+              <div><strong>Availability:</strong> <span className="in-stock">In Stock</span></div>
             </div>
 
-            {/* Qty + actions */}
             <div className="pd-actions">
               <div className="pd-qty">
                 <button onClick={() => setQty(q => Math.max(1, q - 1))}>−</button>
                 <span>{qty}</span>
                 <button onClick={() => setQty(q => q + 1)}>+</button>
               </div>
-              <button
-                className={`btn btn-primary${added ? ' added' : ''}`}
-                onClick={handleAddToCart}
-              >
+              <button className={`btn btn-primary${added ? ' added' : ''}`} onClick={handleAddToCart}>
                 {added ? 'Added to Cart' : 'Add to Cart'}
               </button>
               <button className="btn btn-dark" onClick={() => { handleAddToCart(); navigate('/checkout'); }}>
@@ -125,18 +114,26 @@ export default function ProductDetail() {
               </button>
             </div>
 
-            <button
-              className={`pd-wishlist-btn${wishlisted ? ' active' : ''}`}
-              onClick={handleWishlist}
-            >
-              {wishlisted ? '❤️ Remove from Wishlist' : '🤍 Add to Wishlist'}
+            <button className={`pd-wishlist-btn${wishlisted ? ' active' : ''}`} onClick={handleWishlist}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill={wishlisted ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              {wishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
             </button>
 
-            {/* Trust */}
             <div className="pd-trust">
-              <span>🚚 Free Shipping</span>
-              <span>🔒 Secure Checkout</span>
-              <span>↩️ Easy Returns</span>
+              <div className="pd-trust-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>Free Shipping</span>
+              </div>
+              <div className="pd-trust-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Secure Checkout</span>
+              </div>
+              <div className="pd-trust-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>Easy Returns</span>
+              </div>
             </div>
           </div>
         </div>
@@ -144,24 +141,21 @@ export default function ProductDetail() {
         {/* Tabs */}
         <div className="pd-tabs">
           {['description', 'info', 'reviews'].map(tab => (
-            <button
-              key={tab}
-              className={`pd-tab${activeTab === tab ? ' active' : ''}`}
-              onClick={() => setActiveTab(tab)}
-            >
+            <button key={tab} className={`pd-tab${activeTab === tab ? ' active' : ''}`} onClick={() => setActiveTab(tab)}>
               {tab === 'description' ? 'Description' : tab === 'info' ? 'Additional Info' : `Reviews (${product.reviews})`}
             </button>
           ))}
         </div>
+
         <div className="pd-tab-content">
           {activeTab === 'description' && (
             <div>
               <p>{product.description}</p>
-              <ul style={{ marginTop: '1rem', paddingLeft: '1.25rem' }}>
-                <li>No Code</li>
-                <li>Free Gift Wrapped</li>
-                <li>Weight: 8-12g</li>
-                <li>Fine Shipping &amp; Returns</li>
+              <ul style={{ marginTop: '1rem', paddingLeft: '1.25rem', color: 'var(--gray)' }}>
+                <li>Free gift wrapping available</li>
+                <li>Weight: 8–12g</li>
+                <li>Tarnish-resistant stainless steel</li>
+                <li>Free shipping on orders over 1000 Birr</li>
               </ul>
             </div>
           )}
@@ -180,9 +174,9 @@ export default function ProductDetail() {
           {activeTab === 'reviews' && (
             <div className="pd-reviews">
               {[
-                { name: 'Selam', rating: 5, text: 'Beautiful quality! Exactly as pictured.' },
-                { name: 'Meron', rating: 4, text: 'Lovely piece, arrived quickly and well-packaged.' },
-                { name: 'Hiwot', rating: 5, text: 'Perfect gift for my friend. She loved it!' },
+                { name: 'Selam T.',  rating: 5, text: 'Beautiful quality! Exactly as pictured. Very happy with my purchase.' },
+                { name: 'Meron A.', rating: 4, text: 'Lovely piece, arrived quickly and well-packaged.' },
+                { name: 'Hiwot B.', rating: 5, text: 'Perfect gift for my friend. She absolutely loved it!' },
               ].map((r, i) => (
                 <div key={i} className="pd-review-item">
                   <div className="pd-review-header">
@@ -196,7 +190,6 @@ export default function ProductDetail() {
           )}
         </div>
 
-        {/* Related */}
         {related.length > 0 && (
           <div className="pd-related">
             <div className="section-title" style={{ textAlign: 'left' }}>

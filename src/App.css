@@ -1,7 +1,5 @@
 #root { min-height: 100vh; display: flex; flex-direction: column; }
+main  { flex: 1; }
 
-/* Push content below fixed header — EXCEPT home page where hero is full-viewport */
-main { flex: 1; }
-
-/* Pages that have a page-header need top padding since header is fixed */
+/* Push page content below fixed header on inner pages */
 .page-header { margin-top: 0; }

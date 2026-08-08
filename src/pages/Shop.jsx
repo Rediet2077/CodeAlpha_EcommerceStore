@@ -67,8 +67,8 @@ export default function Shop() {
       <div className="page-header">
         <div className="container">
           <h1>Our Collections</h1>
-          <div className="breadcrumb" style={{ justifyContent: 'center' }}>
-            <Link to="/">Home</Link> <span>/</span> <span>Shop</span>
+          <div className="breadcrumb">
+            <Link to="/">Home</Link><span>/</span><span>Shop</span>
           </div>
         </div>
       </div>

@@ -10,6 +10,7 @@ export default function Footer() {
         {/* Brand */}
         <div className="footer__col footer__brand">
           <div className="footer__logo">
+            <div className="logo-icon">M</div>
             <span className="logo-text">Mercy</span>
           </div>
           <p>Exquisite stainless jewellery crafted to perfection. Elegance that speaks forever.</p>

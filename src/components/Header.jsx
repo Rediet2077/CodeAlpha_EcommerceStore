@@ -65,6 +65,7 @@ export default function Header() {
 
         {/* Logo */}
         <Link to="/" className="header__logo">
+          <div className="logo-icon">M</div>
           <span className="logo-text">Mercy</span>
         </Link>
 

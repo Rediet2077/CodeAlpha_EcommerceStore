@@ -1,35 +1,38 @@
 services:
 
-  # ── Backend API (Node/Express) ─────────────────────────
+  # ── Backend: Node/Express API ──────────────────────────────
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .                  # root so COPY ../src/data works
+      dockerfile: backend/Dockerfile.compose
     container_name: mercy_backend
     restart: unless-stopped
     environment:
-      - PORT=5000
-      - JWT_SECRET=mercy_secret_key_docker_2024
-      - NODE_ENV=production
+      PORT: 5000
+      JWT_SECRET: mercy_docker_secret_2024
+      DATA_PATH: /app/data/products.json
+      PHOTOS_PATH: /app/photos
     volumes:
       - ./src/data:/app/data:ro
-      - ./public/ChatExport_2026-07-23:/app/photos:ro
+      - ./public/ChatExport_2026-07-23/ChatExport_2026-07-23/photos:/app/photos:ro
     ports:
       - "5000:5000"
     networks:
-      - mercy_network
+      - mercy_net
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:5000/api/categories"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 20s
+      start_period: 15s
 
-  # ── Frontend (React built + Nginx) ────────────────────
+  # ── Frontend: React → Nginx ────────────────────────────────
   frontend:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: http://backend:5000
     container_name: mercy_frontend
     restart: unless-stopped
     ports:
@@ -38,8 +41,8 @@ services:
       backend:
         condition: service_healthy
     networks:
-      - mercy_network
+      - mercy_net
 
 networks:
-  mercy_network:
+  mercy_net:
     driver: bridge

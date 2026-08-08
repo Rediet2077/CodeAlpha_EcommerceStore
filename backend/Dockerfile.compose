@@ -1,0 +1,18 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy backend deps
+COPY backend/package*.json ./
+RUN npm install --production
+
+# Copy server code
+COPY backend/server.js ./
+
+# Data and photos are mounted as volumes at runtime
+# ENV set in docker-compose.yml
+ENV PORT=5000
+
+EXPOSE 5000
+
+CMD ["node", "server.js"]

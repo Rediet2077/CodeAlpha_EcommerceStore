@@ -14,17 +14,18 @@ const JWT_SECRET = process.env.JWT_SECRET || 'mercy_secret_key_2024';
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
-// Serve product photos — works both locally and in Docker volume mount
-const photosPath = process.env.NODE_ENV === 'production'
-  ? '/app/photos/ChatExport_2026-07-23/ChatExport_2026-07-23/photos'
+// Serve product photos — works locally, in Docker, and on Render
+const photosPath = process.env.PHOTOS_PATH
+  ? process.env.PHOTOS_PATH
   : path.join(__dirname, '../public/ChatExport_2026-07-23/ChatExport_2026-07-23/photos');
 
 app.use('/photos', express.static(photosPath));
 
-// ─── In-memory DB ─────────────────────────────────────────────────────────────
-const dataPath = process.env.NODE_ENV === 'production'
-  ? '/app/data/products.json'
+// Product data — same flexible path
+const dataPath = process.env.DATA_PATH
+  ? process.env.DATA_PATH
   : path.join(__dirname, '../src/data/products.json');
+
 
 const productsRaw = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 

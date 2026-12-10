@@ -1,25 +1,18 @@
-# Stage 1 — Build React
-FROM node:20-alpine AS builder
+# Backend API + product photos (used by Render's Docker service, build context = repo root)
+FROM node:20-alpine
 
 WORKDIR /app
 
-# Accept backend URL as build arg
-ARG REACT_APP_API_URL=http://localhost:5000
-ENV REACT_APP_API_URL=$REACT_APP_API_URL
+COPY backend/package*.json ./
+RUN npm install --omit=dev
 
-COPY package*.json ./
-RUN npm install --legacy-peer-deps
+COPY backend/server.js ./
+COPY src/data/products.json /app/data/products.json
+COPY public/ChatExport_2026-07-23/ChatExport_2026-07-23/photos /app/photos
 
-COPY public/ ./public/
-COPY src/ ./src/
+ENV DATA_PATH=/app/data/products.json
+ENV PHOTOS_PATH=/app/photos
+# Render injects PORT at runtime (default 10000)
+EXPOSE 10000
 
-RUN npm run build
-
-# Stage 2 — Serve with Nginx
-FROM nginx:alpine
-
-COPY --from=builder /app/build /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["node", "server.js"]

@@ -7,6 +7,14 @@
     <meta name="theme-color" content="#0a0a0f" />
     <meta name="description" content="Mercy Stainless Jewellery: hypoallergenic, tarnish-free stainless steel jewellery in Addis Ababa." />
     <title>Mercy Stainless Jewellery</title>
+    <link rel="preconnect" href="https://codealpha-ecommercestore-dt70.onrender.com" crossorigin />
+    <script>
+      // Wake the free-tier backend as soon as the page opens, before the app loads.
+      (function () {
+        if (location.hostname === 'localhost') return;
+        try { fetch('https://codealpha-ecommercestore-dt70.onrender.com/api/categories', { mode: 'no-cors', cache: 'no-store' }); } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <noscript>Please enable JavaScript to view this store.</noscript>

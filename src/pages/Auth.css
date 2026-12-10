@@ -36,7 +36,7 @@
 .auth-form-wrap {
   display: flex; align-items: center; justify-content: center;
   padding: 3rem 2rem;
-  background: #fff;
+  background: var(--panel);
   overflow-y: auto;
 }
 .auth-form-inner { width: 100%; max-width: 420px; }
@@ -45,7 +45,7 @@
 .auth-logo {
   display: flex; align-items: center; gap: 0.6rem;
   font-family: var(--font-serif); font-size: 1.5rem;
-  font-weight: 700; color: #111; margin-bottom: 2rem;
+  font-weight: 700; color: var(--cream); margin-bottom: 2rem;
 }
 .auth-logo-icon {
   width: 32px; height: 32px; border-radius: 50%;
@@ -57,9 +57,9 @@
 
 .auth-form-inner h1 {
   font-family: var(--font-serif);
-  font-size: 2rem; font-weight: 600; color: #111; margin-bottom: 0.35rem;
+  font-size: 2rem; font-weight: 600; color: var(--cream); margin-bottom: 0.35rem;
 }
-.auth-subtitle { color: #777; font-size: 0.88rem; margin-bottom: 2rem; }
+.auth-subtitle { color: var(--text-mute); font-size: 0.88rem; margin-bottom: 2rem; }
 
 /* Forgot link */
 .auth-forgot { display: flex; justify-content: flex-end; font-size: 0.78rem; margin: -0.4rem 0 1.25rem; }
@@ -80,11 +80,11 @@
 .auth-social { display: flex; gap: 0.6rem; }
 .auth-social-btn {
   flex: 1; padding: 0.65rem 0.5rem;
-  border: 1.5px solid #e5e5e5; border-radius: var(--radius);
+  border: 1.5px solid var(--line); border-radius: var(--radius);
   font-size: 0.78rem; font-weight: 600; cursor: pointer;
   transition: all 0.25s ease; font-family: var(--font-sans);
   display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-  background: #fff; color: #333;
+  background: var(--panel); color: var(--cream);
 }
 .auth-social-btn:hover {
   border-color: var(--gold);
@@ -96,22 +96,22 @@
 .auth-social-btn svg { flex-shrink: 0; }
 
 /* Google specific */
-.auth-social-btn--google:hover { border-color: #4285f4; background: #f0f4ff; color: #4285f4; box-shadow: 0 4px 12px rgba(66,133,244,0.15); }
-.auth-social-btn--facebook:hover { border-color: #1877f2; background: #f0f6ff; color: #1877f2; box-shadow: 0 4px 12px rgba(24,119,242,0.15); }
+.auth-social-btn--google:hover { border-color: #4285f4; background: rgba(255,255,255,0.06); color: #4285f4; box-shadow: 0 4px 12px rgba(66,133,244,0.15); }
+.auth-social-btn--facebook:hover { border-color: #1877f2; background: rgba(255,255,255,0.06); color: #1877f2; box-shadow: 0 4px 12px rgba(24,119,242,0.15); }
 
 /* Switch link */
-.auth-switch { text-align: center; font-size: 0.85rem; color: #777; margin-top: 1.5rem; }
+.auth-switch { text-align: center; font-size: 0.85rem; color: var(--text-mute); margin-top: 1.5rem; }
 .auth-switch a { color: var(--gold); font-weight: 700; }
 .auth-switch a:hover { color: var(--gold-dark); }
 
 /* Checkbox */
-.auth-checkbox { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.84rem; cursor: pointer; color: #555; }
+.auth-checkbox { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.84rem; cursor: pointer; color: var(--text-soft); }
 .auth-checkbox input { accent-color: var(--gold); margin-top: 2px; }
 .auth-checkbox a { color: var(--gold); font-weight: 600; }
 
 /* Note about demo social auth */
 .auth-demo-note {
-  background: #fffbf0; border: 1px solid #f0d080; border-radius: var(--radius);
+  background: var(--panel-2); border: 1px solid #f0d080; border-radius: var(--radius);
   padding: 0.65rem 0.9rem; font-size: 0.75rem; color: #7a6000;
   margin-top: 0.75rem; text-align: center;
 }

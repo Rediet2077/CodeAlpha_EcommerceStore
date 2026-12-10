@@ -66,10 +66,10 @@ export default function About() {
             <p>At Mercy, we believe every person deserves to wear something beautiful. Founded with a deep passion for handcrafted excellence, we offer an exclusive range of stainless steel jewellery that blends timeless elegance with modern design.</p>
             <p>Every piece is carefully crafted to ensure the highest quality — hypoallergenic, tarnish-resistant, and built to last a lifetime. From simple studs to statement necklaces, Mercy has something for everyone.</p>
             <div className="about-stats">
-              <div className="about-stat"><strong>854+</strong><span>Products</span></div>
-              <div className="about-stat"><strong>10K+</strong><span>Customers</span></div>
-              <div className="about-stat"><strong>5.0</strong><span>Avg. Rating</span></div>
-              <div className="about-stat"><strong>2+</strong><span>Years</span></div>
+              <div className="about-stat"><strong>400+</strong><span>Pieces</span></div>
+              <div className="about-stat"><strong>6</strong><span>Collections</span></div>
+              <div className="about-stat"><strong>100%</strong><span>Stainless Steel</span></div>
+              <div className="about-stat"><strong>2023</strong><span>Established</span></div>
             </div>
             <Link to="/shop" className="btn btn-primary">Shop Collection</Link>
           </div>

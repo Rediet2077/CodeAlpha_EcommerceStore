@@ -1,199 +1,178 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import * as api from '../api';
 import './Home.css';
 
 const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const photo = f => `${API}/photos/${f}`;
 
-const SLIDES = [
-  { photo: 'photo_437@04-02-2024_22-58-25.jpg', tag: 'New Arrival',      line1: 'Crafted for',   line2: 'Eternity' },
-  { photo: 'photo_499@13-02-2024_07-58-44.jpg', tag: 'Premium Quality',  line1: 'Wear Your',     line2: 'Story' },
-  { photo: 'photo_311@02-01-2024_17-00-07.jpg', tag: 'Exclusive Pieces', line1: 'Gold That',     line2: 'Never Fades' },
-  { photo: 'photo_541@28-02-2024_15-25-22.jpg', tag: 'Fine Jewellery',   line1: 'Elegance',      line2: 'Redefined' },
+const SIG_IMGS   = ['photo_393@17-01-2024_22-07-38.jpg', 'photo_516@21-02-2024_21-59-43.jpg'];
+// Curated spotlight products (all exist in products.json)
+const SPOTLIGHT  = [266, 516, 393];
+const NEW_ID     = 588;
+const STATEMENT  = 801;
+
+const Svg = ({ children, size = 40 }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {children}
+  </svg>
+);
+
+const FEATURES = [
+  { t: 'Stainless Steel', s: 'Hypoallergenic', icon: <Svg><path d="M24 5 8 12v11c0 10 7 17 16 20 9-3 16-10 16-20V12z" /><path d="m17 24 5 5 9-10" /></Svg> },
+  { t: 'Tarnish-Resistant', s: 'Made for daily wear', icon: <Svg><path d="M24 6 28 18l12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z" /></Svg> },
+  { t: 'Free Delivery', s: 'Orders over 1,000 Birr', icon: <Svg><path d="M5 12h24v20H5zM29 20h8l5 6v6H29z" /><circle cx="14" cy="34" r="3.5" /><circle cx="35" cy="34" r="3.5" /></Svg> },
+  { t: 'Secure Checkout', s: 'Order with confidence', icon: <Svg><rect x="6" y="12" width="36" height="24" rx="4" /><path d="M6 20h36M13 29h8" /></Svg> },
+  { t: 'New Styles', s: 'Added often', icon: <Svg><path d="M24 6v36M6 24h36M11 11l26 26M37 11 11 37" /></Svg> },
 ];
 
-const CATS = [
-  { id: 'rings',     name: 'Rings',     photo: 'photo_7@06-12-2023_15-35-03.jpg' },
-  { id: 'necklaces', name: 'Necklaces', photo: 'photo_4@06-12-2023_14-49-04.jpg' },
-  { id: 'earrings',  name: 'Earrings',  photo: 'photo_2@05-12-2023_10-20-44.jpg' },
-  { id: 'bracelets', name: 'Bracelets', photo: 'photo_3@05-12-2023_10-21-22.jpg' },
-  { id: 'pendants',  name: 'Pendants',  photo: 'photo_6@06-12-2023_15-34-52.jpg' },
-  { id: 'sets',      name: 'Sets',      photo: 'photo_13@06-12-2023_15-37-20.jpg' },
-];
+const Arrow = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+);
 
 export default function Home() {
+  const [spot, setSpot]       = useState([]);
+  const [newP, setNewP]       = useState(null);
+  const [stmt, setStmt]       = useState(null);
   const [featured, setFeatured] = useState([]);
-  const [loading, setLoading]   = useState(true);
-  const [slide, setSlide]       = useState(0);
-  const [fading, setFading]     = useState(false);
+  const [counts, setCounts]   = useState(0);
+  const [slide, setSlide]     = useState(0);
+  const timer = useRef(null);
 
   useEffect(() => {
-    const t = setInterval(() => nextSlide(), 5500);
-    return () => clearInterval(t);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slide]);
-
-  useEffect(() => {
-    api.getFeaturedProducts()
-      .then(setFeatured).catch(console.error).finally(() => setLoading(false));
+    document.body.classList.add('is-home');
+    return () => document.body.classList.remove('is-home');
   }, []);
 
-  function goTo(i) {
-    if (fading || i === slide) return;
-    setFading(true);
-    setTimeout(() => { setSlide(i); setFading(false); }, 500);
-  }
-  function nextSlide() { goTo((slide + 1) % SLIDES.length); }
-  function prevSlide() { goTo((slide - 1 + SLIDES.length) % SLIDES.length); }
+  useEffect(() => {
+    Promise.all(SPOTLIGHT.map(id => api.getProduct(id).catch(() => null))).then(r => setSpot(r.filter(Boolean)));
+    api.getProduct(NEW_ID).then(setNewP).catch(() => {});
+    api.getProduct(STATEMENT).then(setStmt).catch(() => {});
+    api.getFeaturedProducts().then(setFeatured).catch(() => {});
+    api.getCategories().then(c => setCounts(c.reduce((a, b) => a + b.count, 0))).catch(() => {});
+  }, []);
 
-  const s = SLIDES[slide];
+  useEffect(() => {
+    if (spot.length < 2) return undefined;
+    timer.current = setInterval(() => setSlide(s => (s + 1) % spot.length), 6000);
+    return () => clearInterval(timer.current);
+  }, [spot.length]);
+
+  const sp = spot[slide];
 
   return (
     <div className="home">
+      <div className="container">
 
-      {/* ━━━━━━━━━━━━━━ HERO ━━━━━━━━━━━━━━ */}
-      <section className="hero">
-        {SLIDES.map((sl, i) => (
-          <div key={i} className={`hero-slide ${i === slide ? 'active' : ''}`}>
-            <img src={`${API}/photos/${sl.photo}`} alt="" onError={e => { e.target.style.opacity = 0; }} />
-          </div>
-        ))}
-        <div className="hero-overlay" />
-        <div className={`hero-content container ${fading ? 'fading' : ''}`}>
-          <div className="hero-inner">
-            <span className="hero-eyebrow">{s.tag}</span>
-            <h1 className="hero-title">
-              {s.line1}<br />
-              <em>{s.line2}</em>
-            </h1>
-            <p className="hero-sub">
-              Stainless steel jewellery handcrafted in Addis Ababa.<br />
-              Hypoallergenic · Tarnish-free · Built to last.
-            </p>
-            <div className="hero-btns">
-              <Link to="/shop" className="btn btn-primary btn-lg">Shop Collection</Link>
-              <Link to="/categories" className="hero-ghost-btn">Explore Categories ↗</Link>
-            </div>
-          </div>
-        </div>
-        {/* Controls */}
-        <div className="hero-dots">
-          {SLIDES.map((_, i) => (
-            <button key={i} className={`hero-dot ${i === slide ? 'active' : ''}`} onClick={() => goTo(i)} />
-          ))}
-        </div>
-        <button className="hero-arrow hero-arrow-l" onClick={prevSlide}>&#8592;</button>
-        <button className="hero-arrow hero-arrow-r" onClick={nextSlide}>&#8594;</button>
-        <div className="hero-scroll"><div className="hero-scroll-line" /></div>
-      </section>
-
-      {/* ━━━━━━━━━━━━━━ TRUST BAR ━━━━━━━━━━━━━━ */}
-      <div className="trust-bar">
-        <div className="container trust-bar-grid">
-          {[
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>, t: 'Free Shipping',     s: 'On orders over 1000 Birr' },
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, t: 'Certified Quality', s: '100% authentic' },
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>, t: 'Easy Returns',      s: '30-day policy' },
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>, t: 'Secure Payment',   s: '100% protected' },
-          ].map((item, i) => (
-            <div key={i} className="trust-item">
-              <span className="trust-icon">{item.icon}</span>
-              <div><strong>{item.t}</strong><p>{item.s}</p></div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ━━━━━━━━━━━━━━ CATEGORIES ━━━━━━━━━━━━━━ */}
-      <section className="sect sect-cats">
-        <div className="container">
-          <div className="sect-head">
-            <span className="sect-eye">Collections</span>
-            <h2>Shop by Category</h2>
-            <div className="gold-line" style={{ margin: '0.75rem auto 0' }} />
-          </div>
-          <div className="cats-grid">
-            {CATS.map(cat => (
-              <Link key={cat.id} to={`/shop/${cat.id}`} className="cat-card">
-                <img
-                  src={`${API}/photos/${cat.photo}`}
-                  alt={cat.name}
-                  onError={e => { e.target.src = `https://placehold.co/300x400/121218/d4a843?text=${cat.name}`; }}
-                />
-                <div className="cat-card-overlay">
-                  <span className="cat-card-name">{cat.name}</span>
-                  <span className="cat-card-arrow">→</span>
-                </div>
+        {/* ── HERO ─────────────────────────────── */}
+        <section className="hero3">
+          <div className="hero3__copy">
+            <span className="eyebrow">CRAFTED TO PERFECTION</span>
+            <h1>Timeless Elegance <em>Stainless Collection</em></h1>
+            <p>Experience jewellery that keeps its shine, day after day.</p>
+            <div className="hero3__cta">
+              <Link to="/shop" className="btn btn-primary btn-lg">Explore Collection <Arrow /></Link>
+              <Link to="/about" className="hero3__story">
+                <span className="hero3__play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l14-8z" /></svg></span>
+                Our Story
               </Link>
-            ))}
+            </div>
+            <dl className="hero3__stats">
+              <div><dt>{counts || 400}+</dt><dd>Pieces in Store</dd></div>
+              <div><dt>6</dt><dd>Collections</dd></div>
+              <div><dt>100%</dt><dd>Stainless Steel</dd></div>
+              <div><dt>1,000</dt><dd>Birr Free Delivery</dd></div>
+            </dl>
           </div>
-        </div>
-      </section>
 
-      {/* ━━━━━━━━━━━━━━ PROMO SPLIT ━━━━━━━━━━━━━━ */}
-      <section className="promo-split">
-        <div className="promo-split-img">
-          <img
-            src={`${API}/photos/photo_192@21-12-2023_13-55-20.jpg`}
-            alt="Mercy jewellery"
-            onError={e => { e.target.style.display = 'none'; }}
-          />
-        </div>
-        <div className="promo-split-body">
-          <span className="sect-eye">Mercy Stainless Jewellery</span>
-          <h2>Handcrafted in<br /><em>Addis Ababa</em></h2>
-          <p>Each piece is made from premium stainless steel — rust-proof, hypoallergenic, and built to last a lifetime. Elegance you can wear every day.</p>
-          <Link to="/about" className="btn btn-ghost">Discover Our Story</Link>
-        </div>
-      </section>
+          {sp && (
+            <aside className="hero3__card card" aria-live="polite">
+              <div className="hero3__card-copy">
+                <span className="eyebrow eyebrow--sm">PREMIUM COLLECTION</span>
+                <h2>{sp.name}</h2>
+                <p>{sp.category}<br />Stainless steel</p>
+                <strong className="hero3__price">{sp.price.toLocaleString()} Birr</strong>
+                <Link to={`/product/${sp.id}`} className="link-arrow">Shop Now <Arrow /></Link>
+              </div>
+              <img key={sp.id} className="hero3__card-img" src={photo(sp.image.replace('/photos/', ''))} alt={sp.name} />
+              <div className="hero3__dots">
+                {spot.map((s, i) => (
+                  <button key={s.id} className={i === slide ? 'is-active' : ''} onClick={() => { setSlide(i); clearInterval(timer.current); }} aria-label={`Show ${s.name}`} />
+                ))}
+              </div>
+            </aside>
+          )}
+        </section>
 
-      {/* ━━━━━━━━━━━━━━ FEATURED ━━━━━━━━━━━━━━ */}
-      <section className="sect sect-featured">
-        <div className="container">
-          <div className="sect-head">
-            <span className="sect-eye">Hand-picked for you</span>
-            <h2>Featured Collection</h2>
-            <div className="gold-line" style={{ margin: '0.75rem auto 0' }} />
-          </div>
-          {loading ? (
-            <div className="loading-wrap"><div className="spinner" /></div>
-          ) : (
-            <div className="products-grid">
+        {/* ── BENTO ────────────────────────────── */}
+        <section className="bento">
+          <article className="bento__sig card">
+            <div className="bento__sig-top">
+              <div>
+                <span className="eyebrow eyebrow--sm">SIGNATURE COLLECTION</span>
+                <h3>Discover Our Signature <em>Jewellery Sets</em></h3>
+              </div>
+              <div className="bento__circles" aria-hidden="true">
+                {SIG_IMGS.map(f => <img key={f} src={photo(f)} alt="" />)}
+              </div>
+            </div>
+            <p>Matching necklaces, earrings and rings for every occasion.</p>
+            <Link to="/shop/sets" className="link-arrow">Learn More <Arrow /></Link>
+          </article>
+
+          {newP && (
+            <article className="bento__new card">
+              <div className="bento__new-copy">
+                <span className="bento__chip">NEW ARRIVAL</span>
+                <h3>{newP.name.split(' ').slice(0, -1).join(' ') || newP.name}<br /><em>{newP.name.split(' ').slice(-1)}</em></h3>
+                <p>Classic colour,<br />modern shine.</p>
+                <strong className="hero3__price">{newP.price.toLocaleString()} Birr</strong>
+                <Link to={`/product/${newP.id}`} className="link-arrow">Discover More <Arrow /></Link>
+              </div>
+              <img className="bento__new-img" src={photo(newP.image.replace('/photos/', ''))} alt={newP.name} loading="lazy" />
+            </article>
+          )}
+
+          {stmt && (
+            <article className="bento__alt card">
+              <div className="bento__alt-copy">
+                <span className="eyebrow eyebrow--sm">STATEMENT EDITION</span>
+                <h3>{stmt.name}</h3>
+                <p>Make every<br />moment shine.</p>
+                <Link to={`/product/${stmt.id}`} className="link-arrow">View Piece <Arrow /></Link>
+              </div>
+              <img className="bento__alt-img" src={photo(stmt.image.replace('/photos/', ''))} alt={stmt.name} loading="lazy" />
+            </article>
+          )}
+        </section>
+
+        {/* ── FEATURES ─────────────────────────── */}
+        <section className="feat" aria-label="Why Mercy">
+          {FEATURES.map(f => (
+            <div key={f.t} className="feat__item">
+              <span className="feat__icon">{f.icon}</span>
+              <div><strong>{f.t}</strong><span>{f.s}</span></div>
+            </div>
+          ))}
+        </section>
+
+        {/* ── FEATURED GRID ────────────────────── */}
+        {featured.length > 0 && (
+          <section className="fgrid">
+            <div className="fgrid__head">
+              <div>
+                <span className="eyebrow">HAND-PICKED</span>
+                <h2 className="section-title">Our <em>Favourites</em></h2>
+              </div>
+              <Link to="/shop" className="link-arrow">View All <Arrow /></Link>
+            </div>
+            <div className="fgrid__items">
               {featured.slice(0, 8).map(p => <ProductCard key={p.id} product={p} />)}
             </div>
-          )}
-          <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-            <Link to="/shop" className="btn btn-outline btn-lg">View All Products</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━━━━━━━━━ REVIEWS ━━━━━━━━━━━━━━ */}
-      <section className="sect sect-reviews">
-        <div className="container">
-          <div className="sect-head">
-            <span className="sect-eye">Happy Customers</span>
-            <h2>What They Say</h2>
-            <div className="gold-line" style={{ margin: '0.75rem auto 0' }} />
-          </div>
-          <div className="reviews-grid">
-            {[
-              { name: 'Selam H.',  stars: 5, text: 'The quality blew me away. My necklace still looks brand new after months of daily wear.' },
-              { name: 'Meron T.',  stars: 5, text: 'Fast delivery, gorgeous packaging. The bracelet exceeded every expectation.' },
-              { name: 'Tigist A.', stars: 5, text: 'Best jewellery store in Addis! The prices are fair and the quality is top-notch.' },
-              { name: 'Hiwot B.',  stars: 4, text: 'Great range of styles. I get compliments every single time I wear these earrings.' },
-            ].map((r, i) => (
-              <div key={i} className="review-card">
-                <div className="review-stars">{'★'.repeat(r.stars)}</div>
-                <p>"{r.text}"</p>
-                <strong>— {r.name}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+          </section>
+        )}
+      </div>
     </div>
   );
 }

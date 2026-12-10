@@ -7,8 +7,8 @@
 }
 
 /* Info side */
-.contact-info h2 { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 400; color: #111; margin-bottom: 1rem; }
-.contact-info > p { color: #666; line-height: 1.85; margin-bottom: 2.5rem; font-size: 0.92rem; }
+.contact-info h2 { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 400; color: var(--cream); margin-bottom: 1rem; }
+.contact-info > p { color: var(--text-soft); line-height: 1.85; margin-bottom: 2.5rem; font-size: 0.92rem; }
 
 .contact-items { display: flex; flex-direction: column; gap: 1.5rem; }
 .contact-item { display: flex; align-items: flex-start; gap: 1.1rem; }
@@ -18,16 +18,16 @@
   display: flex; align-items: center; justify-content: center;
   color: var(--gold-dark);
 }
-.contact-item strong { display: block; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; color: #333; }
-.contact-item p { font-size: 0.88rem; color: #666; margin: 0; }
+.contact-item strong { display: block; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; color: var(--cream); }
+.contact-item p { font-size: 0.88rem; color: var(--text-soft); margin: 0; }
 
 /* Form side */
 .contact-form-wrap {
-  background: #fff; border-radius: var(--radius-lg);
+  background: var(--panel); border-radius: var(--radius-lg);
   padding: 2.75rem; box-shadow: 0 4px 32px rgba(0,0,0,0.07);
-  border: 1px solid #f0ece8;
+  border: 1px solid var(--line-soft);
 }
-.contact-form-wrap h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1.75rem; color: #111; }
+.contact-form-wrap h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1.75rem; color: var(--cream); }
 
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
@@ -41,7 +41,7 @@
   margin: 0 auto 1.5rem; color: #000;
 }
 .contact-success h3 { font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 0.6rem; }
-.contact-success p { color: #666; margin-bottom: 1.5rem; }
+.contact-success p { color: var(--text-soft); margin-bottom: 1.5rem; }
 
 /* Map strip */
 .contact-map {

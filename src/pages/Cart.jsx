@@ -46,83 +46,67 @@ export default function Cart() {
     </div>
   );
 
+  const count = items.reduce((n, i) => n + i.quantity, 0);
+  const left = Math.max(0, 1000 - subtotal);
+  const pct = Math.min(100, Math.round((subtotal / 1000) * 100));
+
   return (
     <div className="cart-page">
-      <div className="page-header">
+      <div className="cart-hero">
         <div className="container">
-          <h1>Your Cart</h1>
-          <div className="breadcrumb" style={{ justifyContent: 'center' }}>
-            <Link to="/">Home</Link><span>/</span><span>Cart</span>
-          </div>
+          <span className="eyebrow">Shopping bag</span>
+          <h1>Your <em>Bag</em></h1>
+          <p>{count} {count === 1 ? 'piece' : 'pieces'} waiting for you</p>
         </div>
       </div>
 
       <div className="container cart-layout">
-        <div className="cart-table-wrap">
-          <table className="cart-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Total</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map(item => {
-                const p = item.product;
-                if (!p) return null;
-                return (
-                  <tr key={item.productId}>
-                    <td className="cart-product">
-                      <img
-                        src={imgUrl(p.image)}
-                        alt={p.name}
-                        onError={e => { e.target.src = 'https://via.placeholder.com/80x80/f0ebe0/c9a84c?text=J'; }}
-                      />
-                      <div>
-                        <Link to={`/product/${p.id}`}>{p.name}</Link>
-                        <span>{p.category}</span>
-                      </div>
-                    </td>
-                    <td>{p.price.toLocaleString()} Birr</td>
-                    <td>
-                      <div className="cart-qty">
-                        <button onClick={() => updateItem(item.productId, item.quantity - 1)}>−</button>
-                        <span>{item.quantity}</span>
-                        <button onClick={() => updateItem(item.productId, item.quantity + 1)}>+</button>
-                      </div>
-                    </td>
-                    <td><strong>{(p.price * item.quantity).toLocaleString()} Birr</strong></td>
-                    <td>
-                      <button className="cart-remove" onClick={() => removeItem(item.productId)} aria-label="Remove">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <div className="cart-actions">
-            <Link to="/shop" className="btn btn-outline">← Continue Shopping</Link>
-          </div>
+        <div className="cart-list">
+          {items.map(item => {
+            const p = item.product;
+            if (!p) return null;
+            return (
+              <article className="cart-item" key={item.productId}>
+                <Link to={`/product/${p.id}`} className="cart-item__img">
+                  <img src={imgUrl(p.image)} alt={p.name}
+                    onError={e => { e.target.onerror = null; e.target.style.visibility = 'hidden'; }} />
+                </Link>
+                <div className="cart-item__body">
+                  <span className="cart-item__cat">{p.category}</span>
+                  <Link to={`/product/${p.id}`} className="cart-item__name">{p.name}</Link>
+                  <span className="cart-item__unit">{p.price.toLocaleString()} Birr each</span>
+                  <div className="cart-item__row">
+                    <div className="cart-qty">
+                      <button onClick={() => updateItem(item.productId, item.quantity - 1)} aria-label="Decrease">−</button>
+                      <span>{item.quantity}</span>
+                      <button onClick={() => updateItem(item.productId, item.quantity + 1)} aria-label="Increase">+</button>
+                    </div>
+                    <button className="cart-remove" onClick={() => removeItem(item.productId)}>Remove</button>
+                  </div>
+                </div>
+                <div className="cart-item__total">{(p.price * item.quantity).toLocaleString()}<small>Birr</small></div>
+              </article>
+            );
+          })}
+          <Link to="/shop" className="link-arrow cart-continue">← Continue shopping</Link>
         </div>
 
-        <div className="cart-summary">
-          <h3>Order Summary</h3>
+        <aside className="cart-summary">
+          <h3>Order <em>Summary</em></h3>
+          <div className="cart-ship">
+            <p>{left === 0 ? 'You have unlocked free delivery' : <>Add <b>{left.toLocaleString()} Birr</b> for free delivery</>}</p>
+            <div className="cart-ship__bar"><i style={{ width: pct + '%' }} /></div>
+          </div>
           <div className="cart-summary__row"><span>Subtotal</span><span>{subtotal.toLocaleString()} Birr</span></div>
-          <div className="cart-summary__row"><span>Shipping</span><span>{shipping === 0 ? <span className="free">Free</span> : `${shipping} Birr`}</span></div>
-          <hr className="divider" />
+          <div className="cart-summary__row"><span>Delivery</span><span>{shipping === 0 ? <span className="free">Free</span> : `${shipping} Birr`}</span></div>
           <div className="cart-summary__row total"><span>Total</span><span>{total.toLocaleString()} Birr</span></div>
-          {subtotal < 1000 && (
-            <p className="cart-free-ship">Add {(1000 - subtotal).toLocaleString()} Birr more for free shipping</p>
-          )}
-          <button className="btn btn-primary btn-full" onClick={() => navigate('/checkout')}>
-            Proceed to Checkout
-          </button>
-        </div>
+          <button className="btn btn-primary btn-full" onClick={() => navigate('/checkout')}>Proceed to Checkout</button>
+          <ul className="cart-perks">
+            <li>Tarnish-resistant stainless steel</li>
+            <li>Gift-ready packaging</li>
+            <li>Secure checkout</li>
+          </ul>
+        </aside>
       </div>
     </div>
   );

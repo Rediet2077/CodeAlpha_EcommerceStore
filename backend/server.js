@@ -30,10 +30,14 @@ const dataPath = process.env.DATA_PATH
 const productsRaw = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
 // normalise image paths so the frontend can request /photos/<filename>
-const products = productsRaw.map(p => ({
-  ...p,
-  image: `/photos/${path.basename(p.image)}`,
-}));
+// Items flagged `hidden` in products.json (perfume, bags, makeup, watches...) are
+// not jewellery, so they are kept in the data file but never served by the store.
+const products = productsRaw
+  .filter(p => !p.hidden)
+  .map(p => ({
+    ...p,
+    image: `/photos/${path.basename(p.image)}`,
+  }));
 
 let users = [
   {
@@ -97,7 +101,10 @@ app.get('/api/auth/me', auth, (req, res) => {
 // ─── Products routes ──────────────────────────────────────────────────────────
 app.get('/api/products', (req, res) => {
   let result = [...products];
-  const { category, search, sort, featured, page = 1, limit = 24 } = req.query;
+  const { category, search, sort, featured, minPrice, maxPrice, page = 1, limit = 24 } = req.query;
+
+  if (minPrice !== undefined && minPrice !== '') result = result.filter(p => p.price >= Number(minPrice));
+  if (maxPrice !== undefined && maxPrice !== '') result = result.filter(p => p.price <= Number(maxPrice));
 
   if (category && category.toLowerCase() !== 'all') {
     result = result.filter(p => p.category && p.category.toLowerCase() === category.toLowerCase());
@@ -124,7 +131,10 @@ app.get('/api/products', (req, res) => {
 });
 
 app.get('/api/products/featured', (req, res) => {
-  const featured = products.filter(p => p.isFeatured).slice(0, 8);
+  const featured = products
+    .filter(p => p.isFeatured)
+    .sort((a, b) => (a.featuredRank ?? 999) - (b.featuredRank ?? 999))
+    .slice(0, 8);
   res.json(featured);
 });
 

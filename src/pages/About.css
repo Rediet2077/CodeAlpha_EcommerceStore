@@ -7,7 +7,7 @@
 }
 
 /* ── Story ── */
-.about-story { padding: 6rem 0; background: #fff; }
+.about-story { padding: 6rem 0; background: var(--panel); }
 .about-story__grid {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 5rem; align-items: center;
@@ -33,10 +33,10 @@
 .about-story__body h2 {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400;
-  color: #111; margin-bottom: 1.5rem; line-height: 1.15;
+  color: var(--cream); margin-bottom: 1.5rem; line-height: 1.15;
 }
 .about-story__body h2 em { font-style: italic; color: var(--gold); }
-.about-story__body p { color: #555; line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
+.about-story__body p { color: var(--text-soft); line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
 
 .about-stats {
   display: grid; grid-template-columns: repeat(4,1fr);
@@ -44,7 +44,7 @@
 }
 .about-stat { text-align: center; padding: 1.25rem 0.5rem; border: 1px solid #f0ece6; border-radius: var(--radius); }
 .about-stat strong { display: block; font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; color: var(--gold); }
-.about-stat span   { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #888; }
+.about-stat span   { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-mute); }
 
 /* ── Values ── */
 .about-values { padding: 6rem 0; background: var(--bg); }

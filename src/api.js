@@ -1,6 +1,5 @@
-const BASE = process.env.REACT_APP_API_URL
-  ? `${process.env.REACT_APP_API_URL}/api`
-  : 'http://localhost:5000/api';
+import { API_ORIGIN } from './config';
+const BASE = `${API_ORIGIN}/api`;
 
 const TOKEN_KEY = 'mercy_token';
 

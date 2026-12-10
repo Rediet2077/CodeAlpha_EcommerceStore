@@ -1,8 +1,9 @@
+import { API_ORIGIN } from '../config';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './NotFound.css';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API = API_ORIGIN;
 
 export default function NotFound() {
   return (

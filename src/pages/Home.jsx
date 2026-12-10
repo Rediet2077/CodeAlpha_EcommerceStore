@@ -1,10 +1,11 @@
+import { API_ORIGIN } from '../config';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import * as api from '../api';
 import './Home.css';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API = API_ORIGIN;
 const photo = f => `${API}/photos/${f}`;
 
 const SIG_IMGS   = ['photo_393@17-01-2024_22-07-38.jpg', 'photo_516@21-02-2024_21-59-43.jpg'];

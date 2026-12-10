@@ -1,9 +1,10 @@
+import { API_ORIGIN } from '../config';
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import './Auth.css';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API = API_ORIGIN;
 
 // Hero images for auth panel
 const AUTH_IMG = `${API}/photos/photo_192@21-12-2023_13-55-20.jpg`;
